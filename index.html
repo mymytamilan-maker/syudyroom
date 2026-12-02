@@ -25,33 +25,27 @@
     <p>Create a room as Host or join your friend's room name.</p>
     <input type="text" id="room-name" placeholder="Enter room name (e.g. study123)" />
     <div class="btn-row">
-      <button class="btn-host" onclick="enterRoom('host')">👑 Create Room (Host)</button>
-      <button class="btn-join" onclick="enterRoom('friend')">🤝 Join Room</button>
+      <button class="btn-host" onclick="enterRoom()">👑 Create Room (Host)</button>
+      <button class="btn-join" onclick="enterRoom()">🤝 Join Room</button>
     </div>
   </div>
 
   <iframe id="room-frame" allow="camera; microphone; display-capture; fullscreen; autoplay"></iframe>
 
   <script>
-    function enterRoom(role) {
+    function enterRoom() {
       var rawRoom = document.getElementById('room-name').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
       if (!rawRoom) {
         alert("Please enter a room name first!");
         return;
       }
 
-      var roomId = "sr2026_" + rawRoom;
-      var url = "";
-      if (role === 'host') {
-        url = "https://vdo.ninja" + roomId + "&director=" + roomId + "&screenshare&mic&chat&cleanoutput=0";
-      } else {
-        url = "https://vdo.ninja" + roomId + "&mic&chat&cleanoutput=0";
-      }
+      var targetUrl = "https://mirotalk.com_" + rawRoom;
 
       document.getElementById('lobby').style.display = 'none';
       var frame = document.getElementById('room-frame');
       frame.style.display = 'block';
-      frame.src = url;
+      frame.src = targetUrl;
     }
   </script>
 </body>
