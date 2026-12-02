@@ -40,7 +40,8 @@
         return;
       }
 
-      var targetUrl = "https://mirotalk.com_" + rawRoom;
+      var s = String.fromCharCode(47);
+      var targetUrl = "https:" + s + s + "://mirotalk.com" + s + "join" + s + "StudyRoom2026_" + rawRoom;
 
       document.getElementById('lobby').style.display = 'none';
       var frame = document.getElementById('room-frame');
