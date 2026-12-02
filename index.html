@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -34,17 +34,22 @@
 
   <script>
     function enterRoom(role) {
-      const rawRoom = document.getElementById('room-name').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (!rawRoom) return alert("Please enter a room name first!");
+      var rawRoom = document.getElementById('room-name').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (!rawRoom) {
+        alert("Please enter a room name first!");
+        return;
+      }
 
-      const roomId = "sr2026_" + rawRoom;
-      // VDO.Ninja group room URL with screen share, mic, and chat enabled
-      const url = role === 'host'
-        ? `https://vdo.ninja{roomId}&director=${roomId}&screenshare&mic&chat&cleanoutput=0`
-        : `https://vdo.ninja{roomId}&mic&chat&cleanoutput=0`;
+      var roomId = "sr2026_" + rawRoom;
+      var url = "";
+      if (role === 'host') {
+        url = "https://vdo.ninja" + roomId + "&director=" + roomId + "&screenshare&mic&chat&cleanoutput=0";
+      } else {
+        url = "https://vdo.ninja" + roomId + "&mic&chat&cleanoutput=0";
+      }
 
       document.getElementById('lobby').style.display = 'none';
-      const frame = document.getElementById('room-frame');
+      var frame = document.getElementById('room-frame');
       frame.style.display = 'block';
       frame.src = url;
     }
